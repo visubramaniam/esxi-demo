@@ -8,6 +8,7 @@
 
   vars_files:
     - ansible_vault_storage.yaml
+    - vsp_direct_variables.yaml
 
   vars:
     # Common connection info for all tasks
@@ -17,7 +18,6 @@
       {{ {'address': storage_address} | combine(
            {'api_token': lock_token} if lock_token is defined
            else {'username': vault_storage_username, 'password': vault_storage_secret}) }}
-    ldev_size: 20
 
   tasks:
 
@@ -31,7 +31,7 @@
           serial: "{{ storage_serial }}"
         state: "present"
         spec:
-          pool_id: 0
+          pool_id: "{{ ldev_pool_id }}"
           size: "{{ ldev_size }}GB"
           capacity_saving: "compression_deduplication"
           data_reduction_share: "true"

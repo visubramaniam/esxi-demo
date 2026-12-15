@@ -54,6 +54,10 @@
           description: |-
             Datastore name: {{ datastore_name }}
             LDEV NAA ID: {{ vmfs_device_name }}
+            Change request: {{ snow_change_number | default('n/a') }}
+            https://ven02669.service-now.com/change_request.do?sys_id={{ snow_change_sys_id | default('') }}
+            other:
+               rfc: "{{ snow_change_sys_id | default(omit) }}"
       register: new_incident
 
     - name: Set INC for workflow
