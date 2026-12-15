@@ -7,8 +7,8 @@
     - hitachivantara.vspone_block.vsp
 
   vars_files:
-    - ansible_vault_storage.yaml
-    - vmware_vars.yaml
+    - vars/ansible_vault_storage.yaml
+    - vars/vmware_vars.yaml
 
   vars:
     connection_info:

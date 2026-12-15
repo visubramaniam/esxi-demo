@@ -5,7 +5,7 @@
   connection: local
 
   vars_files:
-    - change_request_vars.yml
+    - vars/change_request_vars.yml
 
   tasks:
     # datastore_name and vmfs_device_name are produced by step 5 (set_stats)

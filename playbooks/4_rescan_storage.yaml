@@ -6,7 +6,7 @@
     - community.vmware
 
   vars_files:
-    - vmware_vars.yaml
+    - vars/vmware_vars.yaml
 
   tasks:
     - name: Rescan HBAs for all hosts in the cluster and refresh storage system objects
