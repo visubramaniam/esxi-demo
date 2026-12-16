@@ -2,9 +2,6 @@
 - name: Create VMFS datastore
   hosts: localhost
   gather_facts: false
-  collections:
-    - community.vmware
-    - hitachivantara.vspone_block.vsp
 
   vars_files:
     - vars/ansible_vault_storage.yaml
